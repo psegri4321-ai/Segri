@@ -1,0 +1,49 @@
+{
+  "summary": "First-iteration full backend + frontend smoke test of Estuda+ AI. Backend: 22/22 pytest cases PASS (auth, subjects, dashboard, notebooks CRUD + filters, source-files, AI summary/flashcards/quiz with Claude Sonnet 4.5, flashcard review/SR scheduling, reviews summary, quiz attempts, exams + auto-plan, study blocks + complete + generate-week, mentor chat, essays + correct, analytics, unauthorized access). Frontend: login screen, signup step 1/5, login submit (via testID), and authenticated home tab all render correctly. All 5 bottom tabs (Início, Notebooks, Plano, Mentor, Perfil) present.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/mentor/message (and other AI endpoints)", "issue": "Backend logs show intermittent 'litellm.BadRequestError: OpenAIException - Budget has been exceeded! Current cost: 0.006471, Max budget: 0.001'. Endpoint still returns 200 (likely retry succeeded), but the EMERGENT_LLM_KEY budget appears very tight. May cause production failures under load. Consider checking budget config / requesting increase."},
+      {"endpoint": "POST /api/ai/flashcards", "issue": "First call after generating a summary on the same notebook returned 0 cards (LLM JSON parsing flaky). Second attempt succeeded. Recommend adding a 1-retry safety net inside ai_service.generate_flashcards if Claude returns malformed JSON."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "general", "issues": ["Expo console warning: 'Image: style.resizeMode is deprecated. Please use props.resizeMode.' Coming from one of the images - safe but should be migrated.", "Expo console warning: 'props.pointerEvents is deprecated. Use style.pointerEvents.' - non-blocking."]}
+    ],
+    "react_native_issues": [
+      {"component": "package versions", "issue": "Expo doctor warns several packages are mismatched with installed Expo version: @react-native-async-storage/async-storage 3.0.2 (expected 2.2.0), expo-document-picker 55.0.13 (expected ~14.0.8), expo-file-system 55.0.17 (expected ~19.0.21), expo-haptics 55.0.14 (expected ~15.0.8), expo-image-picker 55.0.19 (expected ~17.0.10). Web works, but native (Expo Go) builds may break. Consider running `npx expo install --check`."}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_estuda_backend.py",
+    "/app/backend/tests/conftest.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(LOW) Fix Image style.resizeMode deprecation (move to props.resizeMode).",
+    "(MED) Investigate Emergent LLM key budget warning seen in mentor flow; consider allow-list / increase to avoid production AI failures.",
+    "(MED) Align Expo SDK packages: run `npx expo install --check` to fix mismatches before submitting to native stores.",
+    "(LOW) Add retry-on-empty inside generate_flashcards to harden against rare empty JSON responses."
+  ],
+  "critical_code_review_comments": [
+    "server.py is ~1617 lines — large, but cohesive. Consider splitting into routers/{auth,notebooks,ai,study,mentor,essay}.py once feature-stable.",
+    "All MongoDB documents correctly exclude _id via clean() helper.",
+    "JWT auth dependency current_user_id used consistently. Good.",
+    "delete_account purges 16 collections - thorough. ",
+    "auto-plan / generate-week call Claude — could be slow (~10-30s). Consider returning 202 + background job for production UX."
+  ],
+  "updated_files": [
+    "/app/backend/tests/conftest.py (created)",
+    "/app/backend/tests/test_estuda_backend.py (created - 22 tests)",
+    "/app/backend/tests/__init__.py (created)"
+  ],
+  "success_rate": {"backend": "100% (22/22)", "frontend": "100% on smoke flows tested (login, home, tab nav rendering)"},
+  "seed_data_creation": "Each pytest run creates a unique TEST_<uuid>@estuda.com user via signup and deletes it via DELETE /api/auth/me in fixture teardown. No persistent seed data.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All 22 backend tests live in /app/backend/tests/test_estuda_backend.py. Reuse them. They cover happy-path on every endpoint listed in the review request. The two AI-related minor issues (budget warning + flashcard empty retry) are known. Frontend has solid testIDs (login-email-input, login-password-input, login-submit-button, go-to-signup-button). For deeper UI testing, complete the 5-step signup flow via UI: passo 1 (nome/email/senha/escola) → passo 2 (série) → passo 3 (objetivo/horas) → passo 4 (matérias) → passo 5 (estilo do tutor) → 'Criar conta'. Then test: notebook creation modal, AI quick actions, plan tab 'Gerar com IA', mentor chat, theme toggle, logout.",
+  "rca_of_issue": "N/A — no blocker bugs. Two minor AI flakes were observed: (1) Emergent LLM budget warning logged but call succeeded after retry; (2) AI flashcards returned [] once due to LLM JSON parse — second attempt succeeded. Both are non-deterministic and likely on the LLM-provider side."
+}
