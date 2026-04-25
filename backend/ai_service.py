@@ -146,15 +146,16 @@ async def generate_flashcards(content: str, grade: str, count: int = 8) -> list:
         f"Frente = pergunta curta, verso = resposta clara e completa.\n"
         f"Conteúdo base:\n{content[:6000]}"
     )
-    raw = await chat_once(sys, prompt)
-    try:
-        data = _extract_json(raw)
-        if isinstance(data, list):
-            return [{"front": str(d.get("front", "")), "back": str(d.get("back", ""))}
-                    for d in data if d.get("front") and d.get("back")]
-    except Exception:
-        logger.exception("flashcard JSON parse failed; raw=%s", raw[:300])
-    # fallback empty
+    for attempt in range(2):
+        raw = await chat_once(sys, prompt)
+        try:
+            data = _extract_json(raw)
+            if isinstance(data, list) and data:
+                return [{"front": str(d.get("front", "")), "back": str(d.get("back", ""))}
+                        for d in data if d.get("front") and d.get("back")]
+        except Exception:
+            logger.exception("flashcard JSON parse failed (attempt %d); raw=%s",
+                             attempt + 1, raw[:300])
     return []
 
 
