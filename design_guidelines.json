@@ -1,0 +1,177 @@
+{
+  "theme_and_archetype": {
+    "theme": "Dynamic Light & Dark Mode",
+    "archetype": "Hybrid of Archetype 3 (Pastel & Soft) & Archetype 6 (Vibrant Play).",
+    "rationale": "Tailored for Brazilian high schoolers (14-18). It needs to feel premium, clean, and structured (like Notion/NotebookLM), but approachable, optimistic, and slightly gamified (like Duolingo) to avoid feeling like a boring university tool. Strong emphasis on high-contrast typography and generous tactile spacing."
+  },
+  "colors": {
+    "light": {
+      "background": "#F5F7FA",
+      "surface": "#FFFFFF",
+      "surface_elevated": "#FFFFFF",
+      "text_primary": "#111827",
+      "text_secondary": "#6B7280",
+      "primary": "#FF5A5F",
+      "primary_hover": "#E0484D",
+      "secondary": "#2B2D42",
+      "accent": "#FBBF24",
+      "success": "#22C55E",
+      "error": "#EF4444",
+      "border": "#E5E7EB",
+      "subject_colors": {
+        "math": "#FFD6A5",
+        "languages": "#FDFFB6",
+        "sciences": "#CAFFBF",
+        "humanities": "#9BF6FF",
+        "arts": "#A0C4FF",
+        "other": "#FFC6FF"
+      }
+    },
+    "dark": {
+      "background": "#0F1115",
+      "surface": "#1A1D24",
+      "surface_elevated": "#252A33",
+      "text_primary": "#F9FAFB",
+      "text_secondary": "#9CA3AF",
+      "primary": "#FF8787",
+      "primary_hover": "#FF6B6B",
+      "secondary": "#E5E7EB",
+      "accent": "#FDE047",
+      "success": "#4ADE80",
+      "error": "#F87171",
+      "border": "#2D3748",
+      "subject_colors": {
+        "math": "#B26B1E",
+        "languages": "#9C8F00",
+        "sciences": "#3B7D2F",
+        "humanities": "#1B7A85",
+        "arts": "#1F4C9B",
+        "other": "#8B428A"
+      }
+    }
+  },
+  "typography": {
+    "font_family_heading": "Outfit, Cabinet Grotesk, or local equivalent (Premium, modern, young sans-serif)",
+    "font_family_body": "Figtree, Manrope, or Inter (Highly legible, clean)",
+    "scale": {
+      "h1": { "fontSize": 32, "lineHeight": 38, "fontWeight": "800", "letterSpacing": -0.8 },
+      "h2": { "fontSize": 26, "lineHeight": 32, "fontWeight": "700", "letterSpacing": -0.5 },
+      "h3": { "fontSize": 20, "lineHeight": 26, "fontWeight": "600" },
+      "h4": { "fontSize": 18, "lineHeight": 24, "fontWeight": "600" },
+      "body": { "fontSize": 16, "lineHeight": 24, "fontWeight": "400" },
+      "body_small": { "fontSize": 14, "lineHeight": 20, "fontWeight": "400" },
+      "caption": { "fontSize": 12, "lineHeight": 16, "fontWeight": "600", "textTransform": "uppercase", "letterSpacing": 1.2 }
+    }
+  },
+  "spacing": {
+    "base": 8,
+    "p_xs": 8,
+    "p_sm": 12,
+    "p_md": 16,
+    "p_lg": 24,
+    "p_xl": 32,
+    "m_sm": 12,
+    "m_md": 16,
+    "m_lg": 24,
+    "m_xl": 32,
+    "border_radius": {
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 32,
+      "full": 9999
+    }
+  },
+  "component_patterns": {
+    "cards": "Neumorphic 'Clay & Crisp' hybrid. Soft drop shadows in light mode (shadow-sm) with a crisp 1px subtle border. High internal padding (24px) to ensure breathing room. Rounded corners at 24px (border_radius.lg) for a tactile, friendly feel.",
+    "buttons": "Large touch targets (min height 56px). Solid primary colors for main actions, completely pill-shaped (border_radius.full). Secondary buttons have 2px borders with transparent backgrounds.",
+    "inputs": "Filled inputs (surface_elevated) with 16px border-radius. Full border boxes. Active/Focus state adds a 2px stroke in the primary color.",
+    "navigation_tabs": "Floating bottom tab bar, elevated with shadow, pill indicators for active state. Do not use standard native bottom borders.",
+    "fab_ai_mentor": "Fixed bottom right. Floating action button with a glossy/gradient background (Primary to Accent), glowing drop shadow. Icon: a spark/brain combo.",
+    "progress_indicators": "Thick, rounded progress bars (min height 12px) for XP and streaks. Bright accent colors (Yellow/Coral).",
+    "badges": "Pill-shaped, dense padding (px 12, py 4), caption typography. Used for tags, difficulty levels, and subject labels."
+  },
+  "iconography": {
+    "library": "@expo/vector-icons",
+    "families": "Feather for standard UI outlines, Ionicons for solid/active states. MaterialCommunityIcons for educational/gamification specifics (brain, school, chart-timeline).",
+    "rules": "Avoid extremely thin lines. Keep icons bold and legible. Absolutely NO emojis - use high quality SVGs or vector icons instead."
+  },
+  "gamification": {
+    "xp_streak": "Fire icon for streak. Continuous XP bar at the top of the dashboard. Uses 'Accent' (Yellow) heavily to stand out.",
+    "flashcard_difficulty": {
+      "nao_sei": "#EF4444",
+      "quase": "#F97316",
+      "acertei": "#3B82F6",
+      "facil": "#22C55E"
+    }
+  },
+  "screens": {
+    "Auth_and_Onboarding": {
+      "layout": "Split layout. Top 40% reserved for premium abstract/3D illustrations (see image_urls). Bottom 60% is a rounded surface container (`border_radius.xl` top-left and top-right) housing form inputs.",
+      "onboarding_flow": "Step-by-step pager. Collects: Grade, School Name, Goals, Study Hours. Large selectable cards for 'Favorite/Difficult Subjects'."
+    },
+    "Dashboard": {
+      "header": "Top row: User Avatar, Name (greeting), XP Badge, Streak Fire Icon.",
+      "hero_section": "AI Suggestion Card ('O que estudar agora?'): Prominent card with 'Primary' color background, bold white text, 'Play' icon to start studying immediately.",
+      "bento_grid": "Horizontal scroll rows or responsive 2-column bento: 'Today's Tasks', 'Upcoming Exams', 'Pending Reviews'.",
+      "analytics_snapshot": "Small progress ring for weekly goal."
+    },
+    "Subjects_Notebooks": {
+      "layout": "Grid layout (2 columns). Each subject card gets a soft pastel background from `subject_colors` based on its category. Counters inside badges (e.g., '12 Notebooks'). Filters at the top (Tags/Status: Não iniciado, Estudando, Revisar, Dominado)."
+    },
+    "Notebook_Detail": {
+      "layout": "Top Header: Title, Subject Badge. Segmented Control / Tabs below header (Mobile stacked approach).",
+      "tabs": "1. Resumo/Chat (Study Content). 2. Materiais (Files/Links). 3. Prática (Flashcards/Quiz).",
+      "quick_actions": "Horizontal scrollable strip of pill buttons: 'Resumir isso', 'Explicar fácil', 'Criar flashcards', 'Mapa mental'."
+    },
+    "Material_Upload": {
+      "layout": "Large dashed-border tap-zone in center. Below: list of uploaded items with distinct processing status indicators (Spinner + 'AI analisando...')."
+    },
+    "AI_Mentor_Chat": {
+      "layout": "Full-screen chat view. User messages on right (surface_elevated), AI Mentor on left (Secondary background, white text). Suggestion chips above the input field."
+    },
+    "Study_Calendar": {
+      "layout": "Weekly block view. Distinct color blocks for different subjects. Large 'Gerar semana com IA' floating button at bottom center."
+    },
+    "Flashcards_Player": {
+      "layout": "Immersive view. Large central card. Tap to flip (3D rotation animation). Bottom bar reveals 4 spaced-repetition buttons upon flipping: 'Não sei', 'Quase', 'Acertei', 'Fácil' (color coded)."
+    },
+    "Quiz_Simulados": {
+      "layout": "Top progress bar. Question text prominent. Options are large, selectable cards (A, B, C, D, E for ENEM style). 'Confirm' button fixed at bottom."
+    },
+    "Redacao_Workspace": {
+      "layout": "Accordion or Tabbed structure: 1. Planejamento (Theme, AI suggestions). 2. Repertório (Quotes, facts). 3. Escrita (Text area). 4. Avaliação (AI feedback checklist)."
+    },
+    "Progress_Analytics": {
+      "layout": "Charts and visualizations. Accuracy radar chart per subject. Bar chart of XP evolution. Stats grid: 'Reviews Done', 'Mastered Cards'."
+    },
+    "Settings": {
+      "layout": "List view with grouped sections (Profile, Theme, Data). Destructive actions (Delete) colored error-red."
+    }
+  },
+  "image_urls": {
+    "onboarding_bg_1": {
+      "url": "https://images.pexels.com/photos/8005029/pexels-photo-8005029.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Teenager studying aesthetic, modern vibe. Use in onboarding screens or auth background.",
+      "category": "auth_lifestyle"
+    },
+    "onboarding_bg_2": {
+      "url": "https://images.unsplash.com/photo-1751644332113-2004a1b143f1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBjb2xvcmZ1bCUyMDNkJTIwc2hhcGVzfGVufDB8fHx8MTc3NzE1OTI1OHww&ixlib=rb-4.1.0&q=85",
+      "description": "Colorful 3D shapes. Good for premium abstract onboarding background.",
+      "category": "abstract_background"
+    },
+    "empty_state_dash": {
+      "url": "https://images.pexels.com/photos/29463242/pexels-photo-29463242.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Dynamic geometric abstract art for empty states (no tasks, no notebooks).",
+      "category": "empty_state"
+    },
+    "student_focused": {
+      "url": "https://images.pexels.com/photos/4769469/pexels-photo-4769469.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Focused young woman studying. Good for 'Boss Battle' or study planning banners.",
+      "category": "feature_banner"
+    }
+  },
+  "testing_instructions": {
+    "data_testid_rule": "ALL interactive and key informational elements MUST include a data-testid attribute in the format kebab-case, role-based. Examples: data-testid='login-submit-button', data-testid='ai-mentor-fab', data-testid='flashcard-flip-button'."
+  }
+}
